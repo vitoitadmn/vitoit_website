@@ -285,6 +285,7 @@ export default function VitoITLanding() {
 
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    setMenuOpen(false);
   };
 
   return (
@@ -338,7 +339,51 @@ export default function VitoITLanding() {
       >
         Get a Quote
       </button>
+
+      <button
+        className={`${styles["vito-menu-toggle"]} ${menuOpen ? styles["open"] : ""}`}
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Toggle menu"
+        aria-expanded={menuOpen}
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </nav>
+
+    {/* MOBILE MENU */}
+    {menuOpen && (
+      <div className={styles["vito-mobile-menu"]}>
+        <a
+          href="#services"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollTo("services");
+          }}
+        >
+          Services
+        </a>
+        <a
+          href="#expertise"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollTo("expertise");
+          }}
+        >
+          Expertise
+        </a>
+        <a
+          href="#contact"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollTo("contact");
+          }}
+        >
+          Contact
+        </a>
+      </div>
+    )}
 
     {/* HERO */}
     <section className={styles["vito-hero"]}>
